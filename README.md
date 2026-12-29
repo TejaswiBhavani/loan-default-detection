@@ -2,6 +2,10 @@
 
 Estimates the chance that a loan will not be repaid, and shows what moved the estimate. The model learned from real Lending Club loans.
 
+**Try it: https://loanpredict-sevf.onrender.com**
+
+It runs on a free plan, so the first page can take a minute to open.
+
 - Create an account and sign in, or try it as a guest with 60 real loans
 - Assess one application, or a CSV file with up to 5,000
 - See why each loan got its estimate, and try other amounts, incomes and credit scores
