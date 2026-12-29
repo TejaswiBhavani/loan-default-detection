@@ -8,3 +8,4 @@ training
 **/.*_cache
 .venv
 backend/tests
+docs

@@ -6,11 +6,15 @@ Estimates the chance that a loan will not be repaid, and shows what moved the es
 
 It runs on a free plan, so the first page can take a minute to open.
 
+![Overview: 300 real loans sorted into low, medium and high risk](docs/overview.png)
+
 - Create an account and sign in, or try it as a guest with 60 real loans
 - Assess one application, or a CSV file with up to 5,000
 - See why each loan got its estimate, and try other amounts, incomes and credit scores
 - Approve or decline with a note, search and filter, and download the results
 - See how well the model really does, including where it fails
+
+![One loan: a 27.1% chance of default and what moved the estimate](docs/loan.png)
 
 ## Run it
 
