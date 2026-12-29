@@ -1,0 +1,10 @@
+.git
+.github
+data
+training
+**/node_modules
+**/dist
+**/__pycache__
+**/.*_cache
+.venv
+backend/tests

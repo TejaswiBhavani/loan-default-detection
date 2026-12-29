@@ -1,0 +1,7 @@
+# For the tests and for training the model again
+-r requirements.txt
+pandas==3.1.2
+scikit-learn==1.10.0
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.8

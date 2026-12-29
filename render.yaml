@@ -1,0 +1,10 @@
+# One free web service. Render's free disk is emptied at every restart, so accounts only last
+# if DATABASE_URL points to a PostgreSQL database.
+services:
+  - type: web
+    name: loanpredict
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - { key: DATABASE_URL, sync: false }

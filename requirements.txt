@@ -1,7 +1,7 @@
-streamlit==1.38.0
-pandas==2.2.3
-numpy==2.1.1
-scikit-learn==1.5.2
-joblib==1.4.2
-plotly==5.24.0
-psycopg2-binary
+fastapi==0.170.2
+uvicorn==0.58.0
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.11
+python-multipart==0.0.37
+lightgbm==4.7.0
+numpy==2.6.0

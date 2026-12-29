@@ -1,195 +1,73 @@
-# Loan Default Prediction System
+# LoanPredict
 
-<img width="1024" height="1024" alt="logo-7" src="https://github.com/user-attachments/assets/7369b006-d79d-4e22-b08a-2971b759f8a1" />
+Estimates the chance that a loan will not be repaid, and shows what moved the estimate. The model learned from real Lending Club loans.
 
-A streamlined machine learning application for predicting loan default risk using an advanced ensemble model.
+- Create an account and sign in, or try it as a guest with 60 real loans
+- Assess one application, or a CSV file with up to 5,000
+- See why each loan got its estimate, and try other amounts, incomes and credit scores
+- Approve or decline with a note, search and filter, and download the results
+- See how well the model really does, including where it fails
 
-## Overview
+## Run it
 
-This system provides **high-accuracy loan default prediction** with a clean, intuitive interface:
-
-- **91.12 Accuracy** using advanced ML ensemble methods
-- **Real-time Predictions** via interactive Streamlit dashboard
-- **Batch Processing** for multiple loan applications
-- **Risk Visualization** with detailed decision factors
-
-## Features
-
-### 🎯 High-Accuracy Predictions
-- **Advanced ML Model** trained on 50,000+ loan applications
-- **Feature Engineering** with interaction terms and domain expertise
-- **Ensemble Methods** combining multiple algorithms
-- **Risk Categorization** (Low/Medium/High) with confidence scores
-
-### 📊 Interactive Dashboard
-- **Single Application Scoring** with instant results
-- **Batch CSV Upload** for processing multiple applications
-- **Visual Risk Assessment** with charts and gauges
-- **Decision Factors** highlighting key risk indicators
-
-### 🔧 Technical Features
-- **Pre-trained Model** ready for immediate use
-- **Automatic Feature Scaling** and preprocessing
-- **Robust Error Handling** with user-friendly messages
-- **Responsive Design** optimized for all devices
-
-## Quick Start
-
-### Prerequisites
-- Python 3.8+
-- Required packages (see requirements.txt)
-
-### Installation
-
-1. **Clone and navigate**:
-   ```bash
-   git clone <repository-url>
-   cd loan-default-detection
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the application**:
-   ```bash
-   streamlit run streamlit_app.py
-   ```
-
-4. **Access the dashboard**:
-   Open your browser to `http://localhost:8501`
-
-## Usage
-
-### Single Loan Prediction
-
-1. **Fill Application Details:**
-   - Financial: Annual Income, Loan Amount, Interest Rate
-   - Personal: Age, Work Experience, Credit History Length
-   - Additional: Home Ownership, Loan Purpose
-
-2. **Get Instant Results:**
-   - Default probability percentage
-   - Risk category (Low/Medium/High)
-   - Approval recommendation
-   - Decision confidence level
-
-3. **Review Risk Factors:**
-   - Visual charts showing risk breakdown
-   - Key factors influencing the decision
-   - Warnings for high-risk indicators
-
-### Batch Processing
-
-1. **Prepare CSV File** with columns:
-   ```
-   InterestRate, AnnualIncome, Experience, LengthOfCreditHistory,
-   LoanPurpose, LoanAmount, HomeOwnershipStatus, Age
-   ```
-
-2. **Upload and Process:**
-   - Upload CSV via the dashboard
-   - View preview of your data
-   - Click "Process Batch Predictions"
-
-3. **Download Results:**
-   - Get predictions for all applications
-   - Summary statistics and approval rates
-   - Export results for further analysis
-
-## Model Information
-
-### Performance Metrics
-- **Accuracy**: 89%+ on test datasets
-- **Model Type**: Ensemble (XGBoost + LightGBM + CatBoost)
-- **Features Used**: 10 engineered features
-- **Training Data**: Combined Credit Risk and Financial datasets
-
-### Key Features
-1. **InterestRate** - Loan interest rate
-2. **AnnualIncome** - Borrower's annual income
-3. **Experience** - Years of work experience
-4. **LengthOfCreditHistory** - Credit history length
-5. **LoanPurpose** - Purpose of the loan
-6. **LoanAmount** - Requested loan amount
-7. **HomeOwnershipStatus** - Home ownership status
-8. **Age** - Borrower's age
-9. **LoanToIncomeRatio** - Calculated ratio
-10. **ExperienceToAgeRatio** - Calculated ratio
-
-### Risk Thresholds
-- **Low Risk**: < 30% default probability
-- **Medium Risk**: 30-70% default probability  
-- **High Risk**: > 70% default probability
-
-## Project Structure
+You need Python 3.13 and Node.js 20 or newer.
 
 ```
-loan-default-detection/
-├── streamlit_app.py              # Main application
-├── loan_default_model_20251006.joblib   # Trained ML model
-├── scaler_20251006.joblib        # Feature scaler
-├── model_columns.json            # Required feature list
-├── requirements.txt              # Python dependencies
-└── README.md                     # This file
+pip install -r requirements.txt
+cd frontend
+npm ci
+npm run build
+cd ../backend
+python -m loanpredict
 ```
 
-## Example Input Format
+Open http://localhost:8000 and create an account. Everything is saved in `data/loanpredict.db`.
 
-### Single Prediction
-```json
-{
-    "InterestRate": 0.12,
-    "AnnualIncome": 65000,
-    "Experience": 8,
-    "LengthOfCreditHistory": 6,
-    "LoanPurpose": "Home",
-    "LoanAmount": 250000,
-    "HomeOwnershipStatus": "Mortgage", 
-    "Age": 32
-}
+With Docker instead:
+
+```
+docker build -t loanpredict .
+docker run -p 8000:8000 -v loanpredict:/app/data loanpredict
 ```
 
-### CSV Batch Format
-```csv
-InterestRate,AnnualIncome,Experience,LengthOfCreditHistory,LoanPurpose,LoanAmount,HomeOwnershipStatus,Age
-0.12,65000,8,6,Home,250000,Mortgage,32
-0.15,45000,3,2,Auto,25000,Rent,26
-0.08,120000,15,12,Education,50000,Own,40
-```
+To use PostgreSQL, set `DATABASE_URL`. Online hosts often empty their disk at every restart, so use it there.
 
-## Tips for Best Results
+Forgot a password? In `backend`, run `python -m loanpredict reset-password`.
 
-### High Approval Probability
-- Low debt-to-income ratio (< 30%)
-- Stable employment history (5+ years)
-- Good credit history (5+ years)  
-- Home ownership
-- Reasonable loan amount relative to income
+## How good is the model?
 
-### Risk Factors to Avoid
-- High interest rates (> 15%)
-- Short work experience (< 2 years)
-- High loan-to-income ratio (> 50%)
-- Limited credit history (< 3 years)
+It was trained on 453,804 loans issued up to 2014, tuned on 162,745 from early 2015, and then judged on 730,599 later loans it had never seen.
 
-## Troubleshooting
+| | |
+|---|---|
+| Puts a bad loan above a good one (AUC) | 66.7% of the time |
+| The same with the credit score alone | 59.7% |
+| Safest tenth of loans | 6.5% defaulted |
+| Riskiest tenth of loans | 41.7% defaulted |
+| Expected and real default rate | 19.0% and 21.7% |
 
-### Common Issues
+That is better than guessing and better than the credit score, but far from certain. It cannot tell what will happen to one person.
 
-**"Error loading model components"**
-- Ensure all model files are in the project directory
-- Check file permissions and paths
+- On loans from another company, Prosper, it still ranked them usefully (AUC 65.4%) but expected too few defaults: 15.5% against 23.0%.
+- Lending Club approved nobody with a credit score below 660, so the app warns about such scores and never calls them low risk.
+- Age, gender, name and address are not used. The model may still treat groups differently in other ways.
 
-**"Prediction error"** 
-- Verify all required fields are filled
-- Check for reasonable input values (e.g., positive income)
+This is a learning project, not a system for real lending decisions.
 
-**"CSV processing failed"**
-- Ensure CSV has all required columns
-- Check for missing or invalid data
+## How it is built
 
-## License
+One Python program (FastAPI, SQLAlchemy, LightGBM) serves both the API and the React and TypeScript screens. The API is described at `/api/docs`.
 
-This project is licensed under the MIT License.
+| Folder | What is in it |
+|---|---|
+| `backend` | Accounts, assessments, files, the trained model, and tests |
+| `frontend` | The screens |
+| `training` | Downloads the real data and trains the model |
+
+Run the tests with `pip install -r requirements-dev.txt`, then `pytest` in `backend`. To train the model again, run `python training/train.py`. It downloads 168 MB the first time.
+
+For work on the screens, start the backend, then run `npm run dev` in `frontend`.
+
+## Data
+
+[Lending Club loan dataset for granting models](https://doi.org/10.5281/zenodo.11295916), 1.3 million loans from 2007 to 2018, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `backend/loanpredict/model/sample_loans.csv` has 300 of them, with columns renamed for the app.
