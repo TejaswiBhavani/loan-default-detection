@@ -120,7 +120,7 @@ def read(content: bytes, max_rows: int) -> tuple[list[dict], list[dict]]:
             if problems:
                 bad.append({"line": line, "applicant": cells["applicant"][:120], "problem": ". ".join(problems)})
             else:
-                good.append({**loan, "applicant": cells["applicant"][:120] or f"Line {line}", "outcome": _outcome(cells["outcome"])})
+                good.append({**loan, "applicant": cells["applicant"][:120] or f"Loan {len(good) + len(bad) + 1}", "outcome": _outcome(cells["outcome"])})
     except csv.Error as error:
         raise BadFile(f"The file could not be read: {error}") from error
     if not good and not bad:

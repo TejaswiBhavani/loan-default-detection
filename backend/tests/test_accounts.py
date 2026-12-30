@@ -99,6 +99,8 @@ def test_people_only_see_their_own_loans(user, visitor):
 def test_guest_gets_real_loans_and_can_keep_them(visitor):
     client = visitor()
     assert client.post("/api/auth/guest").json()["guest"] is True
+    names = {row["applicant"] for page in (1, 2, 3) for row in client.get(f"/api/assessments?page={page}").json()["items"]}
+    assert names == {f"Loan {n}" for n in range(1, 61)}
     overview = client.get("/api/overview").json()
     assert overview["total"] == 60 and sum(v["loans"] for v in overview["known"].values()) == 60
     assert client.post("/api/me/keep", json=PERSON).json()["guest"] is False
